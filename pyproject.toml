@@ -17,6 +17,8 @@ dev = [
     "mypy>=1.17",
     "jsonschema>=4.23",
     "types-jsonschema>=4.23",
+    "pip-tools>=7.5",
+    "pre-commit>=4.3",
 ]
 
 [project.scripts]

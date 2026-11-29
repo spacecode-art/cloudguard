@@ -37,6 +37,19 @@ CloudGuard continuously:
 | Policy engine | Planned |
 | Remediation and verification | Planned |
 
+## Development
+
+Requires Go, Python 3.11+ and `make`. Install [golangci-lint](https://golangci-lint.run/) v2 once.
+
+```bash
+make setup   # create .venv from the hashed lockfile (requirements-dev.lock)
+make hooks   # install git pre-commit hooks
+make check   # lint, type-check, test, build (what CI runs)
+make help    # list all targets
+```
+
+Dependencies are pinned with hashes. To change them, edit `pyproject.toml`, then run `make lock` and commit the result.
+
 ## Architecture
 
 ```mermaid

@@ -1,0 +1,23 @@
+version: "2"
+
+run:
+  timeout: 3m
+
+linters:
+  default: standard # errcheck, govet, ineffassign, staticcheck, unused
+  enable:
+    - errorlint # wrong error comparisons; we use errors.As
+    - gosec # security checks
+    - misspell
+    - unconvert
+  exclusions:
+    rules:
+      # Tests read fixture files by computed path; gosec flags that as a risk.
+      - path: _test\.go
+        linters:
+          - gosec
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
