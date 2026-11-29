@@ -7,7 +7,7 @@
 
 ![CI](https://github.com/spacecode-art/cloudguard/actions/workflows/ci.yml/badge.svg)
 
-**Status: Phase 0, engineering foundation. Nothing below is implemented yet unless the Status table says so.**
+**Status: Phase 0 (engineering foundation) is complete. Phase 1 (AWS discovery) is next. Nothing below is implemented unless the Status table says so.**
 
 ---
 
@@ -31,7 +31,7 @@ CloudGuard continuously:
 
 | Capability | Status |
 |---|---|
-| Repository foundation | In progress |
+| Repository foundation (structure, ADRs, tooling, CI, threat model) | Implemented (CI runs on every PR) |
 | Go CLI skeleton (`version` command, exit-code contract) | Implemented (tested in CI) |
 | Python package skeleton (`--version`, exit-code contract) | Implemented (tested in CI) |
 | Shared JSON schemas (inventory, findings) with Go and Python contract tests | Implemented (local tests only; remediation schema comes with Phase 4) |
@@ -73,7 +73,7 @@ flowchart TD
     VER --> AUDIT[Audit and Notifications]
 ```
 
-CloudGuard is a **modular monolith**: one deployable unit, with clear internal boundaries. Detailed design lives in `docs/` as it is written.
+CloudGuard is a **modular monolith**: one deployable unit, with clear internal boundaries. More diagrams, including trust boundaries and the remediation sequence, are in the [architecture overview](docs/architecture/overview.md).
 
 ### Three execution modes (enforced by AWS IAM, not just application code)
 
@@ -94,7 +94,7 @@ Significant decisions are recorded as Architecture Decision Records in [`docs/ad
 
 ## Threat Model
 
-*Planned. See `docs/threat-model/`.*
+An initial STRIDE threat model, with an honest implemented-vs-planned status for every mitigation and a list of residual risks, is in [`docs/threat-model/threat-model.md`](docs/threat-model/threat-model.md).
 
 ## Technology Choices
 
@@ -133,7 +133,7 @@ Significant decisions are recorded as Architecture Decision Records in [`docs/ad
 
 ## Roadmap
 
-- [ ] Phase 0: Engineering foundation
+- [x] Phase 0: Engineering foundation
 - [ ] Phase 1: Go AWS discovery engine
 - [ ] Phase 2: Terraform drift detection
 - [ ] Phase 3: Python compliance engine
