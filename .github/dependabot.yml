@@ -5,6 +5,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Don't propose releases younger than 14 days (supply-chain cooldown).
+    cooldown:
+      default-days: 14
     commit-message:
       prefix: "ci"
 
