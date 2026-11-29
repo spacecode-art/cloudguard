@@ -13,7 +13,7 @@ COMMIT  := $(shell git rev-parse --short HEAD 2>/dev/null || echo none)
 DATE    := $(shell date -u +%Y-%m-%dT%H:%M:%SZ)
 LDFLAGS := -X $(PKG).Version=$(VERSION) -X $(PKG).Commit=$(COMMIT) -X $(PKG).Date=$(DATE)
 
-.PHONY: help setup lock hooks fmt lint-go lint-py typecheck lint test-go test-py test build check clean
+.PHONY: help setup lock hooks precommit fmt lint-go lint-py typecheck lint test-go test-py test build check clean
 
 help: ## Show this help
 > @grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -30,6 +30,9 @@ lock: ## Regenerate requirements-dev.lock (exact versions + hashes)
 
 hooks: ## Install git pre-commit hooks
 > $(VENV)/bin/pre-commit install
+
+precommit: ## Run every pre-commit hook on all tracked files
+> $(VENV)/bin/pre-commit run --all-files --show-diff-on-failure
 
 fmt: ## Auto-format Go and Python
 > golangci-lint fmt

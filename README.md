@@ -5,6 +5,8 @@
 ![status](https://img.shields.io/badge/status-in%20development-orange)
 ![scope](https://img.shields.io/badge/provider-AWS-232F3E)
 
+![CI](https://github.com/spacecode-art/cloudguard/actions/workflows/ci.yml/badge.svg)
+
 **Status: Phase 0, engineering foundation. Nothing below is implemented yet unless the Status table says so.**
 
 ---
@@ -19,7 +21,8 @@ CloudGuard continuously:
 2. **Detects drift** against the intended state defined in Terraform.
 3. **Evaluates compliance** with policy-as-code.
 4. **Proposes remediation** without changing anything.
-5. **Executes only authorized fixes**, then **independently verifies** the result.
+5. **Executes only authorized fixes**, then **independently verifies** the | Shared JSON schemas (inventory, findings) with Go and Python contract tests | Implemented (tested in CI; remediation schema comes with Phase 4) |
+.
 6. **Records an audit trail** of every important action.
 
 **Key idea:** drift and security violations are different things. A difference from Terraform is not automatically a vulnerability, and a vulnerability is not always drift. CloudGuard keeps these two capabilities separate.
@@ -29,8 +32,8 @@ CloudGuard continuously:
 | Capability | Status |
 |---|---|
 | Repository foundation | In progress |
-| Go CLI skeleton (`version` command, exit-code contract) | Implemented (local tests only; CI comes in a later branch) |
-| Python package skeleton (`--version`, exit-code contract) | Implemented (local tests only; CI comes in a later branch) |
+| Go CLI skeleton (`version` command, exit-code contract) | Implemented (tested in CI) |
+| Python package skeleton (`--version`, exit-code contract) | Implemented (tested in CI) |
 | Shared JSON schemas (inventory, findings) with Go and Python contract tests | Implemented (local tests only; remediation schema comes with Phase 4) |
 | AWS discovery (S3, EC2, IAM, CloudTrail) | Planned |
 | Terraform drift detection | Planned |
