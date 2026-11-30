@@ -27,6 +27,7 @@ CloudGuard continuously:
 
 **Key idea:** drift and security violations are different things. A difference from Terraform is not automatically a vulnerability, and a vulnerability is not always drift. CloudGuard keeps these two capabilities separate.
 
+
 ## Status
 
 | Capability | Status |
@@ -35,6 +36,7 @@ CloudGuard continuously:
 | Go CLI skeleton (`version` command, exit-code contract) | Implemented (tested in CI) |
 | Python package skeleton (`--version`, exit-code contract) | Implemented (tested in CI) |
 | Shared JSON schemas (inventory, findings) with Go and Python contract tests | Implemented (local tests only; remediation schema comes with Phase 4) |
+| Go inventory model (schema-validated JSON output, UTC timestamps) | Implemented (tested in CI) |
 | AWS discovery (S3, EC2, IAM, CloudTrail) | Planned |
 | Terraform drift detection | Planned |
 | Policy engine | Planned |
