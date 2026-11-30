@@ -93,6 +93,7 @@ Significant decisions are recorded as Architecture Decision Records in [`docs/ad
 - [ADR-002](docs/adr/0002-go-for-discovery.md): Go for resource discovery
 - [ADR-003](docs/adr/0003-python-for-policy-and-remediation.md): Python for policy evaluation and remediation
 - [ADR-004](docs/adr/0004-json-schema-contracts.md): JSON Schema for cross-language contracts
+- [ADR-005](docs/adr/0005-real-aws-integration-testing.md): Real AWS for integration testing
 
 ## Threat Model
 
