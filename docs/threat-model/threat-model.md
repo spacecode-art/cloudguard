@@ -51,7 +51,7 @@ These remain even if every planned mitigation is built:
 - **Compromised operator workstation or CI runner.** It holds whatever credentials the session has. Short-lived credentials and narrow roles limit the damage but do not remove it.
 - **Over-broad human access to the AWS account.** Anyone with administrator rights can change resources or audit storage outside CloudGuard.
 - **Schemas prove shape, not truth.** A well-formed inventory can still be wrong.
-- **Emulator and real AWS can differ.** Local integration tests will not catch every real-world behavior, which is why isolated real-account validation is planned.
+- **Fakes and real AWS can differ.** Unit tests use fake AWS clients, so they only prove the code handles responses its author anticipated. Integration tests against the real sandbox account cover the gap, but they run by hand rather than in CI until GitHub OIDC arrives in Phase 6.
 - **Approval fatigue.** Operators may approve proposals without reading them.
 - **No universal rollback.** Some remediations, such as encrypting an existing EBS volume, require replacement and cannot simply be undone.
 

@@ -93,6 +93,7 @@ Significant decisions are recorded as Architecture Decision Records in [`docs/ad
 - [ADR-002](docs/adr/0002-go-for-discovery.md): Go for resource discovery
 - [ADR-003](docs/adr/0003-python-for-policy-and-remediation.md): Python for policy evaluation and remediation
 - [ADR-004](docs/adr/0004-json-schema-contracts.md): JSON Schema for cross-language contracts
+- [ADR-005](docs/adr/0005-real-aws-integration-testing.md): Real AWS for integration testing
 
 ## Threat Model
 
@@ -114,8 +115,8 @@ An initial STRIDE threat model, with an honest implemented-vs-planned status for
 
 | Item | Cost |
 |---|---|
-| Development and unit tests | $0 (local) |
-| Integration tests | $0 (local AWS emulator, to be validated in an ADR) |
+| Development and unit tests | $0 (local, fake AWS clients) |
+| Integration tests | AWS usage charges in a dedicated sandbox account ([ADR-005](docs/adr/0005-real-aws-integration-testing.md)). Resources are created per run and destroyed afterward; a budget alert warns on overspend but does not stop it. |
 | Real-AWS validation | Short burst-deploys in an isolated sandbox account, destroyed afterward |
 
 ## Designed & Validated vs Live Demo
