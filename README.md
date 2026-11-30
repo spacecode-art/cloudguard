@@ -115,8 +115,8 @@ An initial STRIDE threat model, with an honest implemented-vs-planned status for
 
 | Item | Cost |
 |---|---|
-| Development and unit tests | $0 (local) |
-| Integration tests | $0 (local AWS emulator, to be validated in an ADR) |
+| Development and unit tests | $0 (local, fake AWS clients) |
+| Integration tests | AWS usage charges in a dedicated sandbox account ([ADR-005](docs/adr/0005-real-aws-integration-testing.md)). Resources are created per run and destroyed afterward; a budget alert warns on overspend but does not stop it. |
 | Real-AWS validation | Short burst-deploys in an isolated sandbox account, destroyed afterward |
 
 ## Designed & Validated vs Live Demo
