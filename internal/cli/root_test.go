@@ -30,6 +30,7 @@ func TestUsageErrorsReturnExitUsage(t *testing.T) {
 		{"unknown command", []string{"nonsense"}},
 		{"unknown flag", []string{"version", "--bogus"}},
 		{"unexpected argument", []string{"version", "extra"}},
+		{"unexpected whoami argument", []string{"whoami", "extra"}},
 	}
 
 	for _, tc := range tests {
