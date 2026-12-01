@@ -34,6 +34,7 @@ func NewRootCmd() *cobra.Command {
 	})
 
 	root.AddCommand(newVersionCmd())
+	root.AddCommand(newWhoamiCmd(awsIdentity))
 
 	return root
 }

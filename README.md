@@ -37,6 +37,7 @@ CloudGuard continuously:
 | Python package skeleton (`--version`, exit-code contract) | Implemented (tested in CI) |
 | Shared JSON schemas (inventory, findings) with Go and Python contract tests | Implemented (local tests only; remediation schema comes with Phase 4) |
 | Go inventory model (schema-validated JSON output, UTC timestamps) | Implemented (tested in CI) |
+| AWS identity check (`cloudguard whoami`) | Implemented (tested in CI against a fake STS client; checked by hand against AWS) |
 | AWS discovery (S3, EC2, IAM, CloudTrail) | Planned |
 | Terraform drift detection | Planned |
 | Policy engine | Planned |

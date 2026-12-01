@@ -15,6 +15,12 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # The SDK ships each service as its own module, released together.
+    # One PR per week for all of them, not one per module.
+    groups:
+      aws-sdk:
+        patterns:
+          - "github.com/aws/*"
     # Don't propose releases younger than 14 days (supply-chain cooldown).
     cooldown:
       default-days: 14
