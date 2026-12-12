@@ -2,7 +2,7 @@
 
 CloudGuard is a modular monolith (see [ADR-001](../adr/0001-modular-monolith.md)): one repository and one deployable unit, with strict internal boundaries and versioned contracts between the Go and Python components ([ADR-004](../adr/0004-json-schema-contracts.md)).
 
-> **Status:** this document describes the target design. Only the CLI skeleton, the JSON schemas and the tooling exist today. See the status table in the [README](../../README.md).
+> This document describes the system design. The [README](../../README.md#features) lists what the current build does.
 
 ## 1. Component view
 
