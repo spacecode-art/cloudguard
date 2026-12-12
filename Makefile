@@ -22,7 +22,8 @@ setup: ## Create .venv from the hashed lockfile and install the project
 > python3 -m venv $(VENV)
 
 > $(PYTHON) -m pip install --require-hashes -r requirements-dev.lock
-> $(PYTHON) -m pip install --no-deps -e .
+# Build with the hash-pinned setuptools from the lockfile, not a fresh unpinned download.
+> $(PYTHON) -m pip install --no-deps --no-build-isolation -e .
 
 lock: ## Regenerate requirements-dev.lock (exact versions + hashes)
 > $(PYTHON) -m piptools compile --extra dev --generate-hashes --strip-extras \
